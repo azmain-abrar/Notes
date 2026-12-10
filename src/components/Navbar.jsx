@@ -33,14 +33,14 @@ export default function Navbar() {
               <NavLink to="/notes" className={navClass}><StickyNote size={16} />My Notes</NavLink>
             </div>
             <div className="order-2 flex items-center gap-3 md:order-3">
-              <span className="hidden max-w-48 truncate text-xs text-slate-500 lg:block">{user.email}</span>
+              <span className="max-w-32 truncate text-xs text-slate-500 sm:max-w-48">{user.email}</span>
               <Button variant="outline" size="sm" onClick={handleSignOut} className="h-auto rounded-xl border-white/10 bg-transparent px-3 py-2 text-xs font-semibold text-slate-300 shadow-none hover:bg-white/5 hover:text-white"><LogOut size={14} />Sign out</Button>
             </div>
           </>
         ) : (
           <div className="flex items-center gap-2">
-            <NavLink to="/login" className="rounded-xl px-4 py-2 text-sm text-slate-300 hover:text-white">Sign in</NavLink>
-            <NavLink to="/register" className="rounded-xl bg-violet-500 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-400">Register</NavLink>
+            <NavLink to="/login" className={({ isActive }) => `rounded-xl px-4 py-2 text-sm ${isActive ? "bg-violet-500/15 font-semibold text-violet-200" : "text-slate-300 hover:text-white"}`}>Sign in</NavLink>
+            <NavLink to="/register" className={({ isActive }) => `rounded-xl px-4 py-2 text-sm font-semibold text-white ${isActive ? "bg-violet-400 ring-2 ring-violet-300/50" : "bg-violet-500 hover:bg-violet-400"}`}>Register</NavLink>
           </div>
         )}
       </nav>

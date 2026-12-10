@@ -10,12 +10,13 @@ export default function Dashboard() {
   const { user } = useAuth();
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
     getMyNotes(user.uid)
       .then((data) => !cancelled && setNotes(data))
-      .catch(() => !cancelled && setNotes([]))
+      .catch((loadError) => !cancelled && setError(loadError.message || "Could not load your notes. Please try again."))
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
@@ -42,7 +43,7 @@ export default function Dashboard() {
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <SummaryCard label="My notes" value={loading ? "—" : notes.length} hint="Personal notes saved" icon={FileText} />
+        <SummaryCard label="My notes" value={loading || error ? "—" : notes.length} hint="Personal notes saved" icon={FileText} />
         <SummaryCard label="Workspace" value="Private" hint="Only you can access your notes" icon={BookOpen} />
         <SummaryCard label="Account" value="Verified" hint="Institutional email confirmed" icon={ShieldCheck} />
       </section>
@@ -52,7 +53,8 @@ export default function Dashboard() {
           <div><p className="text-xs font-bold uppercase tracking-[.18em] text-violet-300">Your collection</p><h2 className="mt-1 text-xl font-semibold text-white">Recent notes</h2></div>
           <Link to="/notes" className="text-sm font-semibold text-violet-300 hover:text-violet-200">Manage notes <ArrowRight className="ml-1 inline" size={15} /></Link>
         </div>
-        {loading ? <p className="mt-5 text-sm text-slate-400">Loading notes…</p> : notes.length === 0 ? (
+        {error && <p role="alert" className="mt-5 rounded-xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{error}</p>}
+        {loading ? <p className="mt-5 text-sm text-slate-400">Loading notes…</p> : error ? null : notes.length === 0 ? (
           <div className="mt-5 rounded-xl border border-dashed border-white/10 p-7 text-center"><p className="text-sm text-slate-300">You have not created any notes yet.</p><Link to="/notes" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-violet-300">Create your first note <ArrowRight size={14} /></Link></div>
         ) : (
           <div className="mt-5 divide-y divide-white/10">

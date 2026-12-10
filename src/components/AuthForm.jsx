@@ -1,6 +1,8 @@
 
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { isInstitutionalEmail } from "../utils/email";
 import {
   loginUser,
   registerUser,
@@ -52,6 +54,11 @@ export default function AuthForm({ mode }) {
   const [rememberMe, setRememberMe] = useState(true);
   const [feedback, setFeedback] = useState(null);
   const [busy, setBusy] = useState(false);
+  const { user } = useAuth();
+
+  if (user && user.emailVerified && isInstitutionalEmail(user.email)) {
+    return <Navigate to={location.state?.from?.pathname || "/dashboard"} replace />;
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -117,7 +124,7 @@ export default function AuthForm({ mode }) {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#080d1c] flex items-center justify-center px-4 py-10 text-white">
+    <div className="w-full flex items-center justify-center text-white">
 
       <div className="w-full max-w-5xl grid md:grid-cols-2 overflow-hidden rounded-3xl border border-white/10 bg-[#111a30] shadow-2xl">
 
@@ -157,17 +164,6 @@ export default function AuthForm({ mode }) {
         <div className="flex items-center justify-center p-7 sm:p-12">
 
           <div className="w-full max-w-md">
-
-            {/* Mobile Logo */}
-            <div className="mb-8 flex items-center gap-3 md:hidden">
-              <div className="rounded-xl bg-purple-600 p-3">
-                <BookOpen size={23} />
-              </div>
-
-              <span className="text-2xl font-bold">
-                Campus Workspace
-              </span>
-            </div>
 
             <h2 className="text-3xl font-bold">
               {isLogin ? "Welcome Back" : "Create Account"}

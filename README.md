@@ -71,7 +71,7 @@ service cloud.firestore {
     function verifiedInstitutionalUser() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.matches(
+        && request.auth.token.email.lower().matches(
           '^[^@]+@([a-zA-Z0-9-]+[.])*ac[.]bd$'
         );
     }
