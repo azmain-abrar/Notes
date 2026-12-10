@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function verifiedInstitutionalUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches(
+          '^[^@]+@([a-zA-Z0-9-]+[.])*ac[.]bd$'
+        );
+    }
+
+    match /notes/{noteId} {
+      // A query must be constrained by userId == the signed-in user's UID.
+      allow read: if verifiedInstitutionalUser()
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if verifiedInstitutionalUser()
+        && request.resource.data.keys().hasAll(['title', 'content', 'userId', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.content is string
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if verifiedInstitutionalUser()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasAll(['title', 'content', 'userId', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.content is string
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if verifiedInstitutionalUser()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // No other collections or documents are accessible.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

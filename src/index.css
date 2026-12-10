@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+:root {
+  color-scheme: dark;
+  --background: #0b1220;
+  --foreground: #f1f5f9;
+  --card: #172238;
+  --card-foreground: #f1f5f9;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #24324a;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #29364d;
+  --accent-foreground: #f8fafc;
+  --destructive: #be123c;
+  --border: rgba(255,255,255,.12);
+  --input: rgba(255,255,255,.14);
+  --ring: #a78bfa;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; background: #0b1220; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #0b1220; }
+button, input, textarea, select { font: inherit; }
+::selection { background: rgba(139,92,246,.35); color: white; }
+/* Sign in input text color */
+input {
+  color: #ffffff;
+  caret-color: #a78bfa;
+}
+
+input::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+/* Chrome autofill color fix */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #0b1220 inset;
+  caret-color: #a78bfa;
+}
