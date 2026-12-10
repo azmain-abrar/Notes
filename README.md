@@ -107,13 +107,13 @@ In the Firebase project, enable:
 Clone your repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/azmain-abrar/Notes.git
 ```
 
 Open the project folder:
 
 ```bash
-cd 
+cd Notes
 ```
 
 If you are working from the downloaded ZIP instead, extract it and open a terminal in the folder that contains `package.json`.
