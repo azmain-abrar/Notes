@@ -4,7 +4,7 @@ Campus Workspace is a React single-page application where students sign in with 
 
 - GitHub repository: https://github.com/azmain-abrar/Notes
 - Live application: https://workspace-phi-blush-11.vercel.app
-
+- Note: MP5 (React SPA) and MP6 (Firebase) were developed and deployed together in this single release.
 ## Features
 
 - Landing page with sign-in and registration links.
