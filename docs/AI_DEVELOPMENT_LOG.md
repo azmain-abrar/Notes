@@ -31,4 +31,4 @@ ESLint reported "Calling setState synchronously within an effect" in `Dashboard.
 
 ## 6. Personal reflection
 
-[Write 3 to 4 sentences in your own words: what you learned about React Router, Firebase Authentication and Firestore Security Rules, what was difficult, and that you can explain the submitted code.]
+Through this project I learned how React Router separates public pages from protected pages, and how a ProtectedRoute can redirect users who are not signed in or not verified. I learned that Firebase Authentication can restore a session after a refresh with onAuthStateChanged, and that email verification must be checked again at login. The most important lesson was that hiding other users' notes in the interface is not enough, because Firestore Security Rules must also check authentication, the @ac.bd domain and document ownership. The difficult part was making the interface, the Firebase logic and the security rules agree with each other, and I have reviewed the submitted code so that I can explain it.
