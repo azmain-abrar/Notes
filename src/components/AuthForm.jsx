@@ -7,6 +7,8 @@ import {
   resetPassword,
 } from "../firebase/auth";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Eye,
   EyeOff,
@@ -188,14 +190,14 @@ export default function AuthForm({ mode }) {
                 <div className="flex items-center rounded-xl border border-white/10 bg-[#0b1220] px-4 focus-within:border-purple-500">
                   <Mail className="h-5 w-5 shrink-0 text-gray-500" />
 
-                  <input
+                  <Input
                     type="email"
                     name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@iiuc.ac.bd"
                     autoComplete="email"
-                    className="w-full min-w-0 bg-transparent px-3 py-3.5 text-sm !text-white caret-purple-400 outline-none placeholder:text-gray-500"
+                    className="h-auto w-full min-w-0 rounded-none border-0 bg-transparent px-3 py-3.5 text-sm text-white shadow-none caret-purple-400 placeholder:text-gray-500 focus-visible:ring-0"
                     required
                   />
                 </div>
@@ -211,7 +213,7 @@ export default function AuthForm({ mode }) {
                 <div className="flex items-center rounded-xl border border-white/10 bg-[#0b1220] px-4 focus-within:border-purple-500">
                   <Lock className="h-5 w-5 shrink-0 text-gray-500" />
 
-                  <input
+                  <Input
                     type={showPassword ? "text" : "password"}
                     name="password"
                     value={password}
@@ -220,7 +222,7 @@ export default function AuthForm({ mode }) {
                     autoComplete={
                       isLogin ? "current-password" : "new-password"
                     }
-                    className="w-full min-w-0 bg-transparent px-3 py-3.5 text-sm !text-white caret-purple-400 outline-none placeholder:text-gray-500"
+                    className="h-auto w-full min-w-0 rounded-none border-0 bg-transparent px-3 py-3.5 text-sm text-white shadow-none caret-purple-400 placeholder:text-gray-500 focus-visible:ring-0"
                     required
                   />
 
@@ -282,10 +284,10 @@ export default function AuthForm({ mode }) {
               )}
 
               {/* Submit Button */}
-              <button
+              <Button
                 type="submit"
                 disabled={busy}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 py-3.5 font-semibold text-white transition hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-auto w-full rounded-xl bg-purple-600 py-3.5 font-semibold text-white shadow-none hover:bg-purple-500"
               >
                 {busy
                   ? "Please wait..."
@@ -294,7 +296,7 @@ export default function AuthForm({ mode }) {
                     : "Create Account"}
 
                 {!busy && <ArrowRight size={18} />}
-              </button>
+              </Button>
 
             </form>
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { addNote, getMyNotes, removeNote, updateNote } from "../services/notes";
+import PageHeading from "../components/PageHeading";
 import NoteForm from "../components/NoteForm";
 import NoteItem from "../components/NoteItem";
 import { BookOpen, FileText, Plus, Pencil } from "lucide-react";
@@ -69,11 +70,11 @@ export default function Notes() {
 
   return (
     <div className="space-y-8">
-      <header>
-        <p className="text-xs font-bold uppercase tracking-[.22em] text-violet-300">Your private workspace</p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">{editing ? "Edit note" : "My Notes"}</h1>
-        <p className="mt-2 text-slate-400">Create, organize and manage your personal study notes.</p>
-      </header>
+      <PageHeading
+        eyebrow="Your private workspace"
+        title={editing ? "Edit note" : "My Notes"}
+        subtitle="Create, organize and manage your personal study notes."
+      />
 
       <section className="rounded-2xl border border-white/10 bg-[#172238] p-5 shadow-2xl shadow-black/10 md:p-7">
         <div className="mb-6 flex items-center gap-3 border-b border-white/10 pb-5">

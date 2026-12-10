@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getMyNotes } from "../services/notes";
+import SummaryCard from "../components/SummaryCard";
+import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, FileText, PlusCircle, ShieldCheck, Sparkles } from "lucide-react";
 
 export default function Dashboard() {
@@ -31,16 +33,18 @@ export default function Dashboard() {
           <h1 className="mt-5 text-3xl font-bold leading-tight text-white md:text-5xl">Welcome back,<br /><span className="text-violet-300">{displayName}.</span></h1>
           <p className="mt-4 max-w-lg text-sm leading-6 text-slate-300">Your personal study space is ready. Keep your important ideas and learning notes organized in one place.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/notes" className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-400"><PlusCircle size={16} /> Open My Notes</Link>
+            <Button asChild className="h-auto rounded-xl bg-violet-500 px-5 py-3 font-semibold text-white shadow-none hover:bg-violet-400">
+              <Link to="/notes"><PlusCircle size={16} /> Open My Notes</Link>
+            </Button>
             <a href="#recent-notes" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Recent notes <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-[#172238] p-5"><div className="flex items-center justify-between"><span className="text-sm text-slate-400">My notes</span><FileText className="text-violet-300" /></div><p className="mt-4 text-3xl font-bold text-white">{loading ? "—" : notes.length}</p><p className="mt-1 text-xs text-slate-500">Personal notes saved</p></div>
-        <div className="rounded-2xl border border-white/10 bg-[#172238] p-5"><div className="flex items-center justify-between"><span className="text-sm text-slate-400">Workspace</span><BookOpen className="text-violet-300" /></div><p className="mt-4 text-2xl font-bold text-white">Private</p><p className="mt-1 text-xs text-slate-500">Only you can access your notes</p></div>
-        <div className="rounded-2xl border border-white/10 bg-[#172238] p-5"><div className="flex items-center justify-between"><span className="text-sm text-slate-400">Account</span><ShieldCheck className="text-violet-300" /></div><p className="mt-4 truncate text-lg font-bold text-white">Verified</p><p className="mt-1 text-xs text-slate-500">Institutional email confirmed</p></div>
+        <SummaryCard label="My notes" value={loading ? "—" : notes.length} hint="Personal notes saved" icon={FileText} />
+        <SummaryCard label="Workspace" value="Private" hint="Only you can access your notes" icon={BookOpen} />
+        <SummaryCard label="Account" value="Verified" hint="Institutional email confirmed" icon={ShieldCheck} />
       </section>
 
       <section id="recent-notes" className="rounded-2xl border border-white/10 bg-[#172238] p-6">

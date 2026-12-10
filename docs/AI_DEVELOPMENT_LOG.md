@@ -18,7 +18,7 @@ one Firestore collection named `notes`.
 ## 2. AI Assistance Used
 
 I used AI assistance to compare the project source code with the
-MP5--MP6 specification, identify mismatches, revise React components and
+project specification, identify mismatches, revise React components and
 Firebase service logic, review Firestore Security Rules, and improve the
 project documentation.
 

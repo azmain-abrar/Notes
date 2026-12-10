@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { ArrowRight, Cloud, GraduationCap, ShieldCheck, Sparkles, StickyNote } from "lucide-react";
 
 const features = [
@@ -17,8 +18,12 @@ export default function Home() {
           <h1 className="mt-7 text-4xl font-bold tracking-tight text-white md:text-6xl">Your ideas,<br />organized in <span className="text-violet-300">one place.</span></h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-300">A private online workspace for students to create, manage and revisit personal study notes from anywhere.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link to="/register" className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-950/40 hover:bg-violet-400">Create account <ArrowRight size={16} /></Link>
-            <Link to="/login" className="rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10">Sign in</Link>
+            <Button asChild className="h-auto rounded-xl bg-violet-500 px-6 py-3.5 font-semibold text-white shadow-xl shadow-violet-950/40 hover:bg-violet-400">
+              <Link to="/register">Create account <ArrowRight size={16} /></Link>
+            </Button>
+            <Button asChild variant="outline" className="h-auto rounded-xl border-white/15 bg-white/5 px-6 py-3.5 font-semibold text-white shadow-none hover:bg-white/10 hover:text-white">
+              <Link to="/login">Sign in</Link>
+            </Button>
           </div>
           <div className="mt-10 flex items-center justify-center gap-2 text-xs text-slate-500"><ShieldCheck size={14} /> Verified institutional email access</div>
         </div>

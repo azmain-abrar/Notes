@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { BookOpen, LayoutDashboard, LogOut, StickyNote } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "../context/AuthContext";
 import { logoutUser } from "../firebase/auth";
 import { isInstitutionalEmail } from "../utils/email";
@@ -33,7 +34,7 @@ export default function Navbar() {
             </div>
             <div className="order-2 flex items-center gap-3 md:order-3">
               <span className="hidden max-w-48 truncate text-xs text-slate-500 lg:block">{user.email}</span>
-              <button onClick={handleSignOut} className="flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/5"><LogOut size={14} />Sign out</button>
+              <Button variant="outline" size="sm" onClick={handleSignOut} className="h-auto rounded-xl border-white/10 bg-transparent px-3 py-2 text-xs font-semibold text-slate-300 shadow-none hover:bg-white/5 hover:text-white"><LogOut size={14} />Sign out</Button>
             </div>
           </>
         ) : (

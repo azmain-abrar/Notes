@@ -4,14 +4,14 @@ Campus Workspace is a student-focused campus workspace built as a React single-p
 
 > Before submitting, replace the two links below with your actual project URLs.
 
-- **GitHub repository:** `https://github.com/azmain-abrar/Notes`
+- **GitHub repository:** `https://github.com/azmain-abrar/Notes.git`
 - **Live application:** `ADD_YOUR_DEPLOYED_WEBSITE_URL`
 
 ---
 
 ## 1. Project features
 
-### MP5 — React single-page application
+### React single-page application
 
 - Landing page introducing the Campus Workspace.
 - Login and registration pages.
@@ -20,9 +20,10 @@ Campus Workspace is a student-focused campus workspace built as a React single-p
 - Shared navigation with active-route indication, signed-in email, and sign-out action.
 - React Router navigation and a Not Found page.
 - Reusable React components, props, and state for interactive UI behaviour.
+- ShadCN/ui components used in the interface: `Button` (landing page, sign-in/register form, navbar, notes, 404 page), `Card` (dashboard summary cards and note items), `Input` (login/register fields and note title) and `Textarea` (note content). They live in `src/components/ui/`.
 - Responsive layout for mobile and desktop screens.
 
-### MP6 — Firebase Authentication and Cloud Firestore
+### Firebase Authentication and Cloud Firestore
 
 - Email/password registration and login using Firebase Authentication.
 - Institutional email validation for addresses ending in `@ac.bd`, including subdomains such as `student@iiuc.ac.bd`.
@@ -42,7 +43,7 @@ Google sign-in is optional in the project brief and is not included in this impl
 - **Frontend:** React, JavaScript, React Router
 - **Build tool:** Vite
 - **Styling:** Tailwind CSS
-- **UI:** Reusable project UI components (Button, Card, Input, Textarea, Alert, Label, and Dialog)
+- **UI:** ShadCN/ui (Button, Card, Input, Textarea)
 - **Icons:** Lucide React
 - **Authentication:** Firebase Authentication
 - **Database:** Cloud Firestore
@@ -106,13 +107,13 @@ In the Firebase project, enable:
 Clone your repository:
 
 ```bash
-git clone https://github.com/azmain-abrar/Notes.git
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
 Open the project folder:
 
 ```bash
-cd Notes
+cd 
 ```
 
 If you are working from the downloaded ZIP instead, extract it and open a terminal in the folder that contains `package.json`.
@@ -334,7 +335,7 @@ Prepare the following items for submission:
 
 ## 14. Important notes
 
-- This project extends the earlier Secure Login Portal and Notes practical work for the MP5–MP6 assignment.
+- This project extends the earlier Secure Login Portal and Notes practical work.
 - Use only one Firestore collection: `notes`.
 - Do not store passwords or authentication tokens in Firestore or `localStorage`.
 - Do not use unrestricted public Firestore read/write rules.

@@ -9,7 +9,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="border-t border-white/[.07] px-4 py-6 text-center text-xs text-slate-600">
-        Campus Workspace
+        Campus Workspace · Your private notes space
       </footer>
     </div>
   );

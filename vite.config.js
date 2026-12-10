@@ -6,12 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  build: {
-    chunkSizeWarningLimit: 1000,
-  },
   resolve: {
-    alias: {
-      "@": path.resolve(path.dirname(fileURLToPath(import.meta.url)), "./src"),
-    },
+    alias: { "@": path.resolve(path.dirname(fileURLToPath(import.meta.url)), "./src") },
   },
 });
