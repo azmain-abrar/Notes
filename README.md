@@ -3,7 +3,7 @@
 Campus Workspace is a React single-page application where students sign in with a verified institutional email address (`@ac.bd`) and keep private personal notes. It extends the earlier Secure Login Portal and Notes project, using Firebase Authentication for access control and Cloud Firestore for storing notes.
 
 - GitHub repository: https://github.com/azmain-abrar/Notes
-- Live application: <add your deployed URL>
+- Live application: https://workspace-phi-blush-11.vercel.app
 
 ## Features
 

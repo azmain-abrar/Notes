@@ -22,8 +22,20 @@ The task was to extend my earlier Secure Login Portal and Notes project into "Ca
 
 ## 4. Testing performed
 
-- `npm run lint` and `npm run build` complete without errors.
-- On the deployed site: [write what you tested and the result, for example registration with a non-`@ac.bd` email, email verification, login, page refresh, note add/edit/delete, sign-out, and opening `/notes` after sign-out].
+`npm run lint` and `npm run build` complete without errors. The following tests were performed on the deployed site (https://workspace-phi-blush-11.vercel.app):
+
+| Test | Result |
+|---|---|
+| Registration with a non-`@ac.bd` email is rejected | Passed |
+| Registration with an `@ac.bd` email sends a verification email | Passed |
+| Login before email verification is blocked | Passed |
+| Login after email verification works | Passed |
+| Refreshing `/dashboard` keeps the user signed in | Passed |
+| Opening `/notes` while signed out redirects to `/login` | Passed |
+| Note add, edit and delete work | Passed |
+| A second account cannot see the first account's notes | Passed |
+| Sign-out blocks access to private pages | Passed |
+| Opening `/notes` directly on the live site works | Passed |
 
 ## 5. Error investigated and fixed
 
